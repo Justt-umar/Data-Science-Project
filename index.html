@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dementia Care - Agitation Detection</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏥 Dementia Care Agitation Detection System</h1>
+            <p class="subtitle">AI-Powered Real-Time Patient Monitoring</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('single')">Single Patient</button>
+            <button class="tab-btn" onclick="showTab('batch')">Batch Upload</button>
+            <button class="tab-btn" onclick="showTab('about')">About</button>
+        </div>
+
+        <!-- Single Patient Tab -->
+        <div id="single-tab" class="tab-content active">
+            <div class="card">
+                <h2>📋 Patient Data Input</h2>
+                <form id="patient-form">
+                    <!-- Motion Sensors -->
+                    <div class="section">
+                        <h3>Motion Sensors</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="motion_bedroom">Bedroom</label>
+                                <input type="number" id="motion_bedroom" name="motion_bedroom" min="0" value="5" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="motion_bathroom">Bathroom</label>
+                                <input type="number" id="motion_bathroom" name="motion_bathroom" min="0" value="3" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="motion_kitchen">Kitchen</label>
+                                <input type="number" id="motion_kitchen" name="motion_kitchen" min="0" value="4" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="motion_lounge">Lounge</label>
+                                <input type="number" id="motion_lounge" name="motion_lounge" min="0" value="6" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="motion_hallway">Hallway</label>
+                                <input type="number" id="motion_hallway" name="motion_hallway" min="0" value="2" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Door Sensors -->
+                    <div class="section">
+                        <h3>Door Sensors</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="door_front">Front Door</label>
+                                <select id="door_front" name="door_front" required>
+                                    <option value="0">Closed (0)</option>
+                                    <option value="1">Open (1)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="door_back">Back Door</label>
+                                <select id="door_back" name="door_back" required>
+                                    <option value="0">Closed (0)</option>
+                                    <option value="1">Open (1)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="door_fridge">Fridge</label>
+                                <select id="door_fridge" name="door_fridge" required>
+                                    <option value="0">Closed (0)</option>
+                                    <option value="1">Open (1)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="door_bathroom">Bathroom</label>
+                                <select id="door_bathroom" name="door_bathroom" required>
+                                    <option value="0">Closed (0)</option>
+                                    <option value="1">Open (1)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Wearable Data -->
+                    <div class="section">
+                        <h3>Wearable Data</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="heart_rate_bpm">Heart Rate (BPM)</label>
+                                <input type="number" id="heart_rate_bpm" name="heart_rate_bpm" min="40" max="200" value="75" step="0.1" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="step_count">Step Count</label>
+                                <input type="number" id="step_count" name="step_count" min="0" value="120" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="temperature_celsius">Temperature (°C)</label>
+                                <input type="number" id="temperature_celsius" name="temperature_celsius" min="15" max="30" value="21" step="0.1" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sleep Data -->
+                    <div class="section">
+                        <h3>Sleep Metrics</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="sleep_total_duration_m">Sleep Duration (min)</label>
+                                <input type="number" id="sleep_total_duration_m" name="sleep_total_duration_m" min="0" max="720" value="420" step="0.1" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="sleep_efficiency">Sleep Efficiency (0-1)</label>
+                                <input type="number" id="sleep_efficiency" name="sleep_efficiency" min="0" max="1" value="0.85" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="sleep_waso_m">Wake After Sleep (min)</label>
+                                <input type="number" id="sleep_waso_m" name="sleep_waso_m" min="0" max="300" value="30" step="0.1" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="sleep_hr_mean">Sleep HR Mean (BPM)</label>
+                                <input type="number" id="sleep_hr_mean" name="sleep_hr_mean" min="40" max="100" value="65" step="0.1" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="sleep_rr_mean">Sleep RR Mean</label>
+                                <input type="number" id="sleep_rr_mean" name="sleep_rr_mean" min="10" max="30" value="16" step="0.1" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Patient Archetype -->
+                    <div class="section">
+                        <h3>Patient Archetype</h3>
+                        <div class="form-group">
+                            <select id="archetype" name="archetype" required>
+                                <option value="Apathetic">Apathetic</option>
+                                <option value="Frail Resident">Frail Resident</option>
+                                <option value="Pacer/Wanderer">Pacer/Wanderer</option>
+                                <option value="Sundowner">Sundowner</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">🔍 Analyze Patient Data</button>
+                </form>
+            </div>
+
+            <!-- Results -->
+            <div id="results" class="card" style="display: none;">
+                <h2>📊 Analysis Results</h2>
+                <div id="results-content"></div>
+            </div>
+        </div>
+
+        <!-- Batch Upload Tab -->
+        <div id="batch-tab" class="tab-content">
+            <div class="card">
+                <h2>📁 Batch CSV Upload</h2>
+                <p>Upload a CSV file with patient data for batch processing.</p>
+                <div class="upload-area">
+                    <input type="file" id="csv-upload" accept=".csv" onchange="handleFileUpload(event)">
+                    <label for="csv-upload" class="upload-label">
+                        <span>📤 Choose CSV File</span>
+                    </label>
+                </div>
+                <div id="batch-results" style="display: none;"></div>
+            </div>
+        </div>
+
+        <!-- About Tab -->
+        <div id="about-tab" class="tab-content">
+            <div class="card">
+                <h2>ℹ️ About This System</h2>
+                <p><strong>Dementia Care Agitation Detection System</strong> uses machine learning to predict agitation events in dementia patients based on sensor and wearable data.</p>
+                
+                <h3>📊 Model Information</h3>
+                <ul>
+                    <li><strong>Algorithm:</strong> Logistic Regression</li>
+                    <li><strong>Recall:</strong> ~91% (catches most agitation events)</li>
+                    <li><strong>ROC-AUC:</strong> ~0.97 (excellent discrimination)</li>
+                    <li><strong>Training Data:</strong> 20,160 samples from 3 patients over 70 days</li>
+                </ul>
+
+                <h3>🎯 Key Features</h3>
+                <ul>
+                    <li>Real-time agitation prediction</li>
+                    <li>Risk level classification (Low/Medium/High)</li>
+                    <li>Probability-based confidence scores</li>
+                    <li>Batch processing capability</li>
+                </ul>
+
+                <h3>⚠️ Risk Levels</h3>
+                <ul>
+                    <li><strong>🟢 Low Risk:</strong> 0-30% probability - Continue routine monitoring</li>
+                    <li><strong>🟡 Medium Risk:</strong> 30-60% probability - Monitor closely</li>
+                    <li><strong>🔴 High Risk:</strong> 60-100% probability - Immediate attention required</li>
+                </ul>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2025 Dementia Care AI System | Machine Learning for Healthcare</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
